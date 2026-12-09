@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HireHub | Find your next job</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="hero">
+    <nav class="nav">
+      <a class="logo" href="/">💼 Hire<span>Hub</span></a>
+      <div class="nav-right" id="navRight"></div>
+    </nav>
+
+    <div class="hero-content">
+      <h1>Find the job that fits you</h1>
+      <p>Browse openings, search by title or location, and apply in a minute.</p>
+
+      <form class="search" id="searchForm">
+        <input type="text" id="searchTitle" placeholder="🔍 Job title, e.g. Java">
+        <input type="text" id="searchLocation" placeholder="📍 Location, e.g. Pune">
+        <button type="submit" class="btn btn-primary">Search</button>
+        <button type="button" class="btn btn-outline" id="clearBtn">Clear</button>
+      </form>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="toolbar">
+      <h2>Latest openings</h2>
+      <div class="toolbar-right">
+        <label class="mine-wrap" id="mineWrap" hidden>
+          <input type="checkbox" id="mineOnly"> Show only my jobs
+        </label>
+        <span class="count" id="count"></span>
+      </div>
+    </div>
+    <section class="grid" id="jobs"></section>
+  </main>
+
+<footer class="footer">
+  <div class="footer-brand">💼 Hire<span>Hub</span></div>
+  <p>Find your next opportunity, or your next hire.</p>
+  <div class="footer-links">
+    <a href="https://github.com/UdayandSawant" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://www.linkedin.com/in/udayan-sawant-ab66b6325/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="mailto:usawant491@gmail.com">Contact</a>
+  </div>
+  <small>© 2026 HireHub · Designed and built by Udayan Sawant</small>
+</footer>
+
+  <!-- Post / Edit job (recruiters) -->
+  <dialog id="jobDialog">
+    <form id="jobForm" class="form">
+      <h3 id="jobDialogTitle">Post a Job</h3>
+      <input type="hidden" name="jobId">
+
+      <label>Job title *
+        <input type="text" name="title" required placeholder="Java Developer">
+      </label>
+      <label>Company *
+        <input type="text" name="company" required placeholder="Company name">
+      </label>
+      <div class="row">
+        <label>Location *
+          <input type="text" name="location" required placeholder="Pune">
+        </label>
+        <label>Job type
+          <select name="jobType">
+            <option>Full-time</option>
+            <option>Part-time</option>
+            <option>Internship</option>
+            <option>Contract</option>
+          </select>
+        </label>
+      </div>
+      <label>Salary
+        <input type="text" name="salary" placeholder="6 - 8 LPA">
+      </label>
+      <label>Description
+        <textarea name="description" rows="4" placeholder="What will the person work on?"></textarea>
+      </label>
+
+      <div class="actions">
+        <button type="button" class="btn btn-ghost" data-close>Cancel</button>
+        <button type="submit" class="btn btn-primary">Save job</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Apply to job (candidates) -->
+  <dialog id="applyDialog">
+    <form id="applyForm" class="form">
+      <h3 id="applyDialogTitle">Apply</h3>
+      <p class="muted" id="applyAs"></p>
+      <input type="hidden" name="jobId">
+
+      <label>Phone
+        <input type="tel" name="phone">
+      </label>
+      <label>Cover letter
+        <textarea name="coverLetter" rows="4" placeholder="Tell them why you are a good fit"></textarea>
+      </label>
+
+      <div class="actions">
+        <button type="button" class="btn btn-ghost" data-close>Cancel</button>
+        <button type="submit" class="btn btn-primary">Submit application</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Applicants list (recruiters) -->
+  <dialog id="applicantsDialog">
+    <div class="form">
+      <h3 id="applicantsTitle">Applicants</h3>
+      <div id="applicantsList" class="applicants"></div>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" data-close>Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/common.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

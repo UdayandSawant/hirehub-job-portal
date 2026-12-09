@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HireHub | Login</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-page">
+
+  <a class="logo auth-logo" href="/">💼 Hire<span>Hub</span></a>
+
+  <main class="auth-card">
+    <div class="tabs">
+      <button class="tab active" data-tab="login">Login</button>
+      <button class="tab" data-tab="register">Sign up</button>
+    </div>
+
+    <form id="loginForm" class="form">
+      <h3>Welcome back</h3>
+      <label>Email
+        <input type="email" name="email" required autocomplete="email">
+      </label>
+      <label>Password
+        <input type="password" name="password" required autocomplete="current-password">
+      </label>
+      <button type="submit" class="btn btn-primary">Login</button>
+    </form>
+
+    <form id="registerForm" class="form" hidden>
+      <h3>Create your account</h3>
+      <label>Full name
+        <input type="text" name="name" required autocomplete="name">
+      </label>
+      <label>Email
+        <input type="email" name="email" required autocomplete="email">
+      </label>
+      <label>Password (min 6 characters)
+        <input type="password" name="password" required minlength="6" autocomplete="new-password">
+      </label>
+      <label>I am a
+        <select name="role">
+          <option value="CANDIDATE">Candidate (looking for a job)</option>
+          <option value="RECRUITER">Recruiter (hiring)</option>
+        </select>
+      </label>
+      <button type="submit" class="btn btn-primary">Create account</button>
+    </form>
+
+    <p class="auth-error" id="authError"></p>
+    <p class="muted demo">Demo: candidate@hirehub.com / candidate123<br>
+      recruiter@hirehub.com / recruiter123</p>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/common.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
